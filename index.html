@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBite | Fresh food, fast delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-glow glow-one"></div><div class="page-glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">Q</span><span>Quick<span class="brand-accent">Bite</span><small>GOOD FOOD. GOOD MOOD.</small></span></a>
+    <nav><a href="#menu">Explore menu</a><a href="#about">Why QuickBite?</a><a class="admin-link" href="/admin">Admin ↗</a></nav>
+    <a class="cart-pill" href="#cart">🛒 <span>Cart</span><b id="cart-count">0</b></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> FRESHLY MADE, HAPPILY DELIVERED</div>
+        <h1>Cravings called.<br><em>We’re on the way.</em></h1>
+        <p>Delicious food, lovely flavours and a little happiness in every bite. Pick your favourites and let us bring them to you.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#menu">Order your food <span>→</span></a><div class="delivery-note">⚡ <span><b>Quick & easy</b><small>Simple online ordering</small></span></div></div>
+        <div class="hero-stats"><div><b>8+</b><small>Yummy choices</small></div><div><b>100%</b><small>Made with care</small></div><div><b>♡</b><small>Made for foodies</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-food">🍕</div>
+        <div class="float-card float-top">✨ <span><b>So delicious!</b><small>One bite, big smile</small></span></div>
+        <div class="float-card float-bottom">🥗 <span><b>Fresh picks</b><small>Made for your cravings</small></span></div>
+        <div class="hero-tag">TASTY<br>HAPPINESS</div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading"><div><div class="eyebrow">WHAT ARE YOU CRAVING?</div><h2>Find your <em>favourite.</em></h2></div><p>Good food is always a good idea.</p></div>
+      <div class="category-row"><button class="category active" data-category="All">All items</button><button class="category" data-category="Pizza">🍕 Pizza</button><button class="category" data-category="Burger">🍔 Burger</button><button class="category" data-category="South Indian">🥞 South Indian</button><button class="category" data-category="Rolls">🌯 Rolls</button><button class="category" data-category="Sides">🍟 Sides</button><button class="category" data-category="Rice">🍚 Rice</button><button class="category" data-category="Dessert">🍫 Dessert</button><button class="category" data-category="Drinks">🥤 Drinks</button></div>
+      <div class="content-grid">
+        <div class="food-grid" id="food-grid">
+          {% for item in menu %}
+          <article class="food-card" data-category="{{ item.category }}">
+            <div class="food-visual"><span class="food-emoji">{{ item.emoji }}</span><span class="food-badge">POPULAR</span></div>
+            <div class="food-info"><div class="food-category">{{ item.category }}</div><h3>{{ item.name }}</h3><p>{{ item.description }}</p><div class="food-bottom"><b>₹{{ item.price }}</b><button class="add-btn" data-id="{{ item.id }}" aria-label="Add {{ item.name }}">+</button></div></div>
+          </article>
+          {% endfor %}
+        </div>
+        <aside class="cart-panel" id="cart">
+          <div class="cart-title"><div><span class="eyebrow">YOUR ORDER</span><h3>My basket <span>🛍️</span></h3></div><span class="cart-count-label" id="cart-label">0 items</span></div>
+          <div id="cart-items" class="cart-items"><div class="empty-cart"><span>🧺</span><b>Your basket is waiting</b><small>Add something tasty from the menu.</small></div></div>
+          <div class="cart-total"><span>Subtotal</span><b id="cart-total">₹0</b></div>
+          <div class="checkout-fields">
+            <label>Your name<input id="customer-name" type="text" placeholder="Enter your name"></label>
+            <label>Email address<input id="customer-email" type="email" placeholder="you@example.com"></label>
+            <label>Delivery address<textarea id="customer-address" rows="2" placeholder="Enter your full address"></textarea></label>
+          </div>
+          <button class="checkout-btn" id="checkout-btn">Place my order <span>→</span></button>
+          <p class="secure-note">♡ Made with care · Cash on delivery</p>
+          <div id="message" class="message" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="why-section" id="about"><div class="why-icon">💛</div><div><div class="eyebrow">A LITTLE MORE TO LOVE</div><h2>Good food. <em>Zero fuss.</em></h2><p>Browse, add your favourites to the basket and place your order in just a few clicks.</p></div><div class="why-points"><span>✓ Easy ordering</span><span>✓ Clear prices</span><span>✓ Order tracking for admin</span></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-icon">Q</span><span>Quick<span class="brand-accent">Bite</span></span></a><span>Made with ♡ for people who love good food.</span><span>© 2026 QuickBite</span></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
